@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guessing Number Game</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(to right, #000428, #004e92);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      color: #fff;
+      width: 90%;
+      max-width: 400px;
+      backdrop-filter: blur(5px);
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    h5 {
+      margin-bottom: 20px;
+      font-weight: 400;
+      color: #d1d1d1;
+    }
+
+    input {
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      margin-bottom: 15px;
+      width: 70%;
+      transition: 0.3s ease-in-out;
+    }
+
+    input:focus {
+      transform: scale(1.05);
+      box-shadow: 0 0 10px #00c3ff;
+    }
+
+    button {
+      padding: 10px 25px;
+      border: none;
+      border-radius: 10px;
+      background-color: #00c3ff;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background-color: #0097cc;
+      transform: scale(1.05);
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      min-height: 30px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Guess the Number</h2>
+    <h5>Enter a number between 1 and 100</h5>
+    <input type="number" id="guessnum" placeholder="Your guess..."/>
+    <br/>
+    <div class="grp">
+    <button id="guessbtn">Guess</button>
+    <button id="restartbtn">Restart</button>
+
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const guessInput = document.getElementById("guessnum");
+    const guessButton = document.getElementById("guessbtn");
+    const resultDisplay = document.getElementById("result");
+    const restartbtncall = document.getElementById("restartbtn");
+
+    let targetNumber = Math.floor(Math.random() * 100) + 1;
+    // console.log("Target Number:", targetNumber);
+
+    restartbtncall.addEventListener("click",(e)=>{
+        e.preventDefault()
+        guessInput.value = ''
+        resultDisplay.innerHTML = ''
+        targetNumber = Math.floor(Math.random() * 100) + 1;
+    })
+
+
+
+    guessButton.addEventListener("click", (e) => {
+      e.preventDefault();
+      const guess = parseInt(guessInput.value);
+
+      if (!guess || guess < 1 || guess > 100) {
+        resultDisplay.innerHTML = "Please enter a valid number between 1 and 100.";
+        resultDisplay.style.color = "#ffd700";
+      } else if (guess < targetNumber) {
+        resultDisplay.innerHTML = "Too low! Try a higher number.";
+        resultDisplay.style.color = "#ff4d4d";
+      } else if (guess > targetNumber) {
+        resultDisplay.innerHTML = "Too high! Try a lower number.";
+        resultDisplay.style.color = "#ff4d4d";
+      } else {
+        resultDisplay.innerHTML = "🎉 Congratulations! You guessed it right!";
+        resultDisplay.style.color = "#00ff88";
+      }
+
+    });
+  </script>
+</body>
+</html>
